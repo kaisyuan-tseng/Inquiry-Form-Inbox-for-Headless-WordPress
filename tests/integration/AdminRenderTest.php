@@ -118,6 +118,65 @@ final class AdminRenderTest extends IfiTestCase {
 		$this->assertNull( Reflect::call( 'inquiry_badge', array( $today ) ) );
 	}
 
+	/* ------------------------------------------------------------ 菜单数字角标 */
+
+	public function test_menu_badge_counts_todays_inquiries_only(): void {
+		$this->make_inquiry();
+		$this->make_inquiry();
+		$this->make_inquiry( 2 );
+
+		$spam = $this->make_inquiry();
+		update_post_meta( $spam, 'ifi_inquiry_spam', 'honeypot' );
+
+		$html = (string) Reflect::call( 'menu_badge', array( 'Inquiries' ) );
+
+		$this->assertStringStartsWith( 'Inquiries', $html );
+		$this->assertStringContainsString( 'ifi-menu-badge count-2', $html );
+		$this->assertStringContainsString( '<span class="count" aria-hidden="true">2</span>', $html );
+		$this->assertStringContainsString( 'class="screen-reader-text"', $html );
+
+		// 内层数字不能叫 pending-count：edit-comments.js 会把页面上每个 span.pending-count
+		// 重算成评论数，站在「评论」列表页时角标会被改写。
+		$this->assertStringNotContainsString( 'pending-count', $html );
+	}
+
+	public function test_menu_badge_is_not_rendered_when_nothing_arrived_today(): void {
+		$this->make_inquiry( 3 );
+
+		$this->assertSame( 'Inquiries', Reflect::call( 'menu_badge', array( 'Inquiries' ) ) );
+	}
+
+	public function test_menu_badge_is_hidden_from_users_without_the_view_capability(): void {
+		$this->make_inquiry();
+		wp_set_current_user( 0 );
+
+		$this->assertSame( 'Inquiries', Reflect::call( 'menu_badge', array( 'Inquiries' ) ) );
+	}
+
+	public function test_menu_badge_is_attached_to_the_inquiries_menu_item_only(): void {
+		$this->make_inquiry();
+
+		global $menu;
+		$original = $menu;
+
+		try {
+			$menu = array(
+				2  => array( 'Dashboard', 'read', 'index.php' ),
+				26 => array( 'Inquiries', 'ifi_view_inquiries', 'ifi-inquiry', 'Inquiries', 'menu-top', 'toplevel_page_ifi-inquiry', 'dashicons-email' ),
+			);
+
+			Reflect::call( 'add_menu_badge' );
+			// 第二次执行不得再叠一个角标（admin_menu 在测试里会被重复触发）
+			Reflect::call( 'add_menu_badge' );
+
+			$this->assertSame( 1, substr_count( (string) $menu[26][0], 'ifi-menu-badge' ) );
+			$this->assertStringContainsString( 'count-1', (string) $menu[26][0] );
+			$this->assertSame( 'Dashboard', $menu[2][0] );
+		} finally {
+			$menu = $original;
+		}
+	}
+
 	/** 创建一条指定天数的询盘，日期同时写 post_date 与 post_date_gmt */
 	private function make_inquiry( int $days_ago = 0 ): int {
 		$date = gmdate( 'Y-m-d H:i:s', time() - $days_ago * DAY_IN_SECONDS );

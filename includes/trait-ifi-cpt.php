@@ -43,6 +43,79 @@ trait IFI_CPT_Trait {
 	}
 
 	/**
+	 * 顶层菜单上的数字角标：今日新增询盘数（不含垃圾），与仪表盘「今日新增」卡片同源。
+	 *
+	 * 结构照抄核心「评论」菜单（wp-admin/menu.php），只有内层数字的类名不一样：
+	 *
+	 *   awaiting-mod count-N  胶囊本体。红底白字、18px 高、9px 圆角，来自 admin-menu.css；
+	 *                         count-N 只给 CSS/JS 做识别用，样式不依赖 N 的具体值。
+	 *   span.count            可见数字（number_format_i18n，跟着站点千分位走）。
+	 *                         **不用核心评论菜单的 span.pending-count**：wp-admin/js/edit-comments.js
+	 *                         会把页面上每一个 span.pending-count 重算成评论数，并把最近的
+	 *                         .awaiting-mod 补上 count-0 —— 站在「评论」列表页时，角标会被
+	 *                         改写成评论待审数。核心给自己的气泡用这个类名是安全的，第三方不能捡。
+	 *   screen-reader-text    数字对屏幕阅读器隐藏，改读「今日新增：3」这一整句。
+	 *
+	 * 计数为 0 时整段不输出：核心的 `.count-0 { display: none }` 只在样式表生效时兜底，
+	 * 没有 admin-menu.css 的场合（打印、纯文本渲染）会留下一个空胶囊。
+	 *
+	 * @param string $title 菜单标题.
+	 * @return string 标题，计数大于 0 时带角标.
+	 */
+	private static function menu_badge( string $title ): string {
+		if ( ! current_user_can( Inquiry_Form_Inbox::CAP_VIEW ) ) {
+			return $title;
+		}
+
+		$count = self::today_count();
+		if ( $count < 1 ) {
+			return $title;
+		}
+
+		$number = number_format_i18n( $count );
+
+		return $title . sprintf(
+			' <span class="awaiting-mod ifi-menu-badge count-%1$d"><span class="count" aria-hidden="true">%2$s</span><span class="screen-reader-text">%3$s</span></span>',
+			$count,
+			esc_html( $number ),
+			// 复用仪表盘卡片的「今日新增」词条：角标和卡片说同一句话，也就不新增 gettext 条目
+			esc_html( sprintf( self::t( 'pair_label_value' ), self::t( 'dash_daily_title' ), $number ) )
+		);
+	}
+
+	/**
+	 * 把角标挂到顶层菜单项上。
+	 *
+	 * 挂在 admin_menu 的末尾（register_list_page() 之后），不改 add_menu_page() 的
+	 * $menu_title：add_menu_page() 会把标题再喂给 sanitize_title() 写进 $admin_page_hooks，
+	 * 带标签的标题在那里会被削成半截字符串。核心的「评论」「插件更新」气泡同样是直接
+	 * 改写 $menu 数组。
+	 *
+	 * 幂等：同一次请求里 admin_menu 被跑第二遍（测试、手工 do_action）时，看到已有气泡就退出，
+	 * 不会叠加成两个角标。
+	 */
+	public static function add_menu_badge(): void {
+		global $menu;
+
+		if ( ! is_array( $menu ) ) {
+			return;
+		}
+
+		foreach ( $menu as $position => $item ) {
+			if ( ! is_array( $item ) || ( $item[2] ?? '' ) !== self::LIST_SLUG ) {
+				continue;
+			}
+			if ( false !== strpos( (string) ( $item[0] ?? '' ), 'ifi-menu-badge' ) ) {
+				return;
+			}
+
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- 菜单标题只在 $menu 里改
+			$menu[ $position ][0] = self::menu_badge( (string) ( $item[0] ?? '' ) );
+			return;
+		}
+	}
+
+	/**
 	 * 自渲染列表时把 screen 伪装成原生 edit-ifi_inquiry，
 	 * 让列 / 视图 / 来源筛选 / 看板 / 样式这些既有钩子照常生效。
 	 */

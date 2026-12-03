@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 final class Inquiry_Form_Inbox {
 
 
-	const VERSION        = '3.1.3';
+	const VERSION        = '3.1.4';
 	const TEXT_DOMAIN    = 'inquiry-form-inbox';
 	const REST_NAMESPACE = 'inquiry-form-inbox/v1';
 
@@ -69,7 +69,7 @@ final class Inquiry_Form_Inbox {
 	 * ================================================================== */
 
 	/** 静态资源版本号（与插件版本一致；实际 URL 还会拼上文件修改时间） */
-	private const ASSET_VER = '3.1.3';
+	private const ASSET_VER = '3.1.4';
 
 	/** 单次提交的附件数量上限 */
 	public const MAX_FILES = 20;
@@ -215,6 +215,9 @@ final class Inquiry_Form_Inbox {
 		add_action( 'admin_notices', array( __CLASS__, 'list_board' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'deleted_notice' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'register_list_page' ) );
+		// 顶层菜单的「今日新增」数字角标。必须晚于 register_list_page()（优先级 10），
+		// 否则菜单项还没进 $menu，找不到可挂的目标。
+		add_action( 'admin_menu', array( __CLASS__, 'add_menu_badge' ), 999 );
 		// 自渲染列表页：核心 edit.php 的批量处理器不会运行，这里接住表单提交
 		add_action( 'load-toplevel_page_' . self::LIST_SLUG, array( __CLASS__, 'handle_bulk_actions' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'register_view_page' ) );

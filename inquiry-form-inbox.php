@@ -3,7 +3,7 @@
  * Plugin Name: Inquiry Form Inbox for Headless WordPress
  * Plugin URI:  https://github.com/kaisyuan-tseng/Inquiry-Form-Inbox-for-Headless-WordPress
  * Description: Connect any frontend. Keep every inquiry in one place.
- * Version:     3.1.3
+ * Version:     3.1.4
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      kaisyuan-tseng

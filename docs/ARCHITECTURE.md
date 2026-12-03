@@ -108,7 +108,12 @@ wp-content/uploads/ifi-inquiries/{年月}/{文章ID-随机}/{原文件名}
 
 ### 5.1 菜单
 
-顶层菜单「Inquiries」（`admin.php?page=ifi-inquiry`），其下三个子页：
+顶层菜单「Inquiries」（`admin.php?page=ifi-inquiry`），其下三个子页。
+
+菜单标题带「今日新增」数字角标：`admin_menu` 优先级 999 直接改 `$GLOBALS['menu']`（把 HTML 拼进
+`add_menu_page()` 的标题不行，那里会过一次 `sanitize_title()` 把标签削掉）。计数取自
+`today_count()`，与仪表盘「今日新增」卡片同源；当天收到的都算、未联系的也算、垃圾不算；
+为 0 时整段不输出，菜单回到纯文本。
 
 | 页面 | slug | 权限 |
 |---|---|---|

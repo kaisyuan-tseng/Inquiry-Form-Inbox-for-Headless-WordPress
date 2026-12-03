@@ -687,7 +687,12 @@ trait IFI_Dashboard_Trait {
 			. esc_html( $arrow . $text ) . '</span>';
 	}
 
-	/** 今天收到的真实询盘数（不含垃圾） */
+	/**
+	 * 今天收到的真实询盘数（不含垃圾）。
+	 *
+	 * 仪表盘「今日新增」卡片和顶层菜单的数字角标共用这一处口径：两处数字必须一致，
+	 * 否则用户会先怀疑数字，再怀疑插件。改口径只改这里。
+	 */
 	private static function today_count(): int {
 		$query = new WP_Query(
 			array(

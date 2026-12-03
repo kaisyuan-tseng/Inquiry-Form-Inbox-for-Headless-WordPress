@@ -4,6 +4,10 @@ The WordPress.org plugin page shows only the current release and the previous ma
 version. This file is the complete history; it ships with the plugin but is never rendered
 by the plugin directory.
 
+= 3.1.4 =
+
+* New: the Inquiries menu item carries a count bubble with the number of inquiries received today, so a new inquiry is visible from any admin screen and not only from the list or the dashboard. The number is the dashboard's "New Today" figure: today's records, spam excluded, whether or not they have been marked contacted. The bubble is absent when the count is zero and for accounts that cannot view inquiries, and it uses the admin menu's own markup, so no stylesheet or script is added.
+
 = 3.1.3 =
 
 * Security: `X-Forwarded-For` is now read from the hop closest to the server. The leftmost entry is client-supplied, so a visitor could rotate it to escape the rate limiter and poison the recorded IP; trusted proxies are skipped from the right.
