@@ -193,6 +193,20 @@
         closers[0].focus();
         show(ids.indexOf(id));
     }
+    function syncMenuBadge(data) {
+        var bubble = document.querySelector('.ifi-menu-badge');
+        if (!bubble) { return; }
+        var count = parseInt(data.menu_count, 10) || 0;
+        if (count < 1) {
+            bubble.parentNode.removeChild(bubble);
+            return;
+        }
+        bubble.className = 'awaiting-mod ifi-menu-badge count-' + count;
+        var visible = bubble.querySelector('.count');
+        if (visible && data.menu_count_text) { visible.textContent = data.menu_count_text; }
+        var sr = bubble.querySelector('.screen-reader-text');
+        if (sr && data.menu_label) { sr.textContent = data.menu_label; }
+    }
     function markViewed(id) {
         var nonce = modal.getAttribute('data-viewed-nonce');
         if (!nonce || !id) { return; }
@@ -201,7 +215,9 @@
         window.fetch(url, { credentials: 'same-origin' })
             .then(function (r) { return r.json(); })
             .then(function (j) {
-                if (!j || !j.success || !j.data || !j.data.state) { return; }
+                if (!j || !j.success || !j.data) { return; }
+                if (typeof j.data.menu_count !== 'undefined') { syncMenuBadge(j.data); }
+                if (!j.data.state) { return; }
                 var badge = document.querySelector('.ifi-row-badge[data-id="' + id + '"]');
                 if (!badge) { return; }
                 badge.className = 'ifi-status-chip is-' + j.data.state + ' ifi-row-badge';

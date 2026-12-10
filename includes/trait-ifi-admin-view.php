@@ -148,7 +148,19 @@ trait IFI_Admin_View_Trait {
 		}
 
 		$badge = self::inquiry_badge( $id );
-		wp_send_json_success( $badge ?? array() );
+		$data  = $badge ?? array();
+
+		// 菜单角标与列表「新增」徽章同口径：查看一条就少一条，前端据此就地更新气泡。
+		$count                   = self::new_today_count();
+		$data['menu_count']      = $count;
+		$data['menu_count_text'] = number_format_i18n( $count );
+		$data['menu_label']      = sprintf(
+			self::t( 'pair_label_value' ),
+			self::t( 'dash_daily_title' ),
+			$data['menu_count_text']
+		);
+
+		wp_send_json_success( $data );
 	}
 
 	/** 详情页入参校验（load-* 阶段执行，早于任何输出） */

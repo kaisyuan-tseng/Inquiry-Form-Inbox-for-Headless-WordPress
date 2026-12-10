@@ -718,6 +718,44 @@ trait IFI_Dashboard_Trait {
 	}
 
 	/**
+	 * 今天收到、尚未查看的询盘数（不含垃圾与已联系）。
+	 *
+	 * 菜单角标的口径：与列表行的「新增」徽章一致——打开一条、标记已联系一条，角标就少一条。
+	 * 仪表盘「今日新增」卡片仍用 today_count()（当天总量，不随查看减少）。
+	 */
+	private static function new_today_count(): int {
+		$query = new WP_Query(
+			array(
+				'post_type'      => self::POST_TYPE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'date_query'     => array(
+					array(
+						'after'     => 'today midnight',
+						'inclusive' => true,
+					),
+				),
+				'meta_query'     => array(
+					array(
+						'key'     => 'ifi_inquiry_spam',
+						'compare' => 'NOT EXISTS',
+					),
+					array(
+						'key'     => 'ifi_inquiry_viewed',
+						'compare' => 'NOT EXISTS',
+					),
+					array(
+						'key'     => 'ifi_inquiry_contacted',
+						'compare' => 'NOT EXISTS',
+					),
+				),
+			)
+		);
+		return (int) $query->found_posts;
+	}
+
+	/**
 	 * 邮件状态：异常计数 + 是否需要警告。
 	 *
 	 * 真值表（enabled = 启用自动确认，ignore = 忽略未发送警告）：

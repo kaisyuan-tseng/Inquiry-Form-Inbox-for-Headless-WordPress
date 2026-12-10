@@ -43,7 +43,10 @@ trait IFI_CPT_Trait {
 	}
 
 	/**
-	 * 顶层菜单上的数字角标：今日新增询盘数（不含垃圾），与仪表盘「今日新增」卡片同源。
+	 * 顶层菜单上的数字角标：今日新增、尚未查看的询盘数（不含垃圾与已联系）。
+	 *
+	 * 与列表行的「新增」徽章同口径：打开一条、标记已联系一条，角标就少一条；
+	 * 仪表盘「今日新增」卡片仍用 today_count()，那是当天总量，不随查看减少。
 	 *
 	 * 结构照抄核心「评论」菜单（wp-admin/menu.php），只有内层数字的类名不一样：
 	 *
@@ -67,7 +70,7 @@ trait IFI_CPT_Trait {
 			return $title;
 		}
 
-		$count = self::today_count();
+		$count = self::new_today_count();
 		if ( $count < 1 ) {
 			return $title;
 		}
