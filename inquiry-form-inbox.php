@@ -18,7 +18,7 @@
 
 /*
  * Architecture, endpoint contract, template variables and the developer hook list live in
- * docs/ARCHITECTURE.md. The front-end contract is INTEGRATION.md. Keeping both out of this
+ * ARCHITECTURE.md. The front-end contract is INTEGRATION.md. Keeping both out of this
  * header keeps the block short enough to stay parseable and the docs editable without
  * touching a file WordPress reads on every request.
  */

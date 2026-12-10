@@ -7,7 +7,7 @@
  * another plugin — and when the two drift apart, the stale one is what gets reported.
  *
  * Business logic lives in includes/trait-ifi-*.php. The public filters and actions are
- * documented in readme.txt and docs/ARCHITECTURE.md.
+ * documented in readme.txt and ARCHITECTURE.md.
  *
  * @package Inquiry_Form_Inbox
  */
