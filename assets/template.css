@@ -10,7 +10,6 @@
 .ifi-tpl-page {
 	--ifi-accent: #2271b1;
 	--ifi-accent-dark: #135e96;
-	--ifi-accent-soft: #f0f6fc;
 	--ifi-ink: #1d2327;
 	--ifi-subtle: #50575e;
 	--ifi-muted: #646970;
@@ -54,7 +53,6 @@
 .ifi-tpl-row { display: flex; flex-wrap: wrap; gap: 16px; }
 .ifi-field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; }
 .ifi-field--grow { flex: 1 1 260px; }
-.ifi-field--lang { max-width: 280px; }
 .ifi-field--editor { margin-bottom: 14px; }
 /* Email Subject：左文字、右输入框 */
 .ifi-field--inline { flex-direction: row; align-items: flex-start; gap: 12px; }
@@ -66,7 +64,6 @@
 	.ifi-field--inline .ifi-field__label { flex: none; padding-top: 0; }
 }
 .ifi-field__label { display: flex; align-items: center; gap: 6px; color: var(--ifi-subtle); font-size: 12px; font-weight: 600; }
-.ifi-field__label--row { flex-wrap: wrap; }
 .ifi-field__label label { font-weight: 600; }
 /* 帮助图标：悬停/聚焦显示自绘提示（原生 title 在部分环境不出现） */
 .ifi-help { position: relative; display: inline-flex; color: #8c8f94; cursor: help; }

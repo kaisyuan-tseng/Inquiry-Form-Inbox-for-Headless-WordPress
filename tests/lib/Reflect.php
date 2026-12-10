@@ -61,24 +61,4 @@ final class Reflect {
 
 		return self::$methods[ $key ]->invokeArgs( null, $args );
 	}
-
-	/**
-	 * Read a private static property.
-	 *
-	 * @param string $property Property name.
-	 * @return mixed
-	 * @throws RuntimeException When the property no longer exists.
-	 */
-	public static function get_property( string $property ) {
-		if ( ! property_exists( \Inquiry_Form_Inbox::class, $property ) ) {
-			throw new RuntimeException(
-				sprintf( 'Inquiry_Form_Inbox::$%s does not exist.', $property )
-			);
-		}
-		$reflection = new \ReflectionProperty( \Inquiry_Form_Inbox::class, $property );
-		if ( PHP_VERSION_ID < 80100 ) {
-			$reflection->setAccessible( true );
-		}
-		return $reflection->getValue();
-	}
 }

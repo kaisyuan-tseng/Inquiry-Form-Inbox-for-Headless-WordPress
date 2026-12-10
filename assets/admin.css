@@ -43,7 +43,6 @@
 .ifi-modal__fields dt{margin:24px 0 4px;color:#646970;font-size:12px;}
 .ifi-modal__fields dt:first-of-type{margin-top:0;}
 .ifi-modal__fields dd{margin:0;font-size:13px;word-break:break-word;}
-.ifi-modal__fields dd .ifi-mail-item{display:block;}
 .ifi-modal__foot{flex:none;height:53px;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 25px 5px;background:#f6f7f7;border-top:1px solid #f0f0f1;}
 /* 删除：与核心 .delete-theme 一致——默认红字透底，hover 红底白字红边 */
 .ifi-modal__delete{color:#b32d2e !important;border:1px solid transparent !important;background:transparent !important;}

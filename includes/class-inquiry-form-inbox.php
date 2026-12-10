@@ -17,8 +17,6 @@ defined( 'ABSPATH' ) || exit;
 final class Inquiry_Form_Inbox {
 
 
-	const VERSION        = '3.1.4';
-	const TEXT_DOMAIN    = 'inquiry-form-inbox';
 	const REST_NAMESPACE = 'inquiry-form-inbox/v1';
 
 	const POST_TYPE = 'ifi_inquiry';
@@ -44,10 +42,6 @@ final class Inquiry_Form_Inbox {
 
 	/** 询盘 meta 前缀 */
 	const META_PREFIX = 'ifi_inquiry_';
-	/** 流水计数器的 option 前缀 */
-	const SEQ_PREFIX = 'ifi_seq_';
-	/** 限流 transient 前缀 */
-	const RATE_PREFIX = 'ifi_rl_';
 
 	/** 自定义能力 */
 	const CAP_VIEW   = 'ifi_view_inquiries';

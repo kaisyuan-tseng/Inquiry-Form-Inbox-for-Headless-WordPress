@@ -213,27 +213,6 @@ abstract class IfiTestCase extends TestCase {
 	}
 
 	/**
-	 * Count inquiry records, optionally filtered by a meta value.
-	 *
-	 * @param string $meta_key   Meta key.
-	 * @param mixed  $meta_value Expected value.
-	 * @return int
-	 */
-	protected function count_inquiries( string $meta_key = '', $meta_value = null ): int {
-		$count = 0;
-		foreach ( Scratch::inquiries() as $post ) {
-			if ( '' === $meta_key ) {
-				$count++;
-				continue;
-			}
-			if ( (string) get_post_meta( $post->ID, $meta_key, true ) === (string) $meta_value ) {
-				$count++;
-			}
-		}
-		return $count;
-	}
-
-	/**
 	 * Write spam rules directly, bypassing the settings screen.
 	 *
 	 * @param array $rules Partial rules; merged over the defaults by the plugin.
