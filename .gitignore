@@ -21,3 +21,16 @@ tests/runtime/
 tests/reports/run-*
 tests/.phpunit.cache/
 dist/
+
+# 仓库只跟踪可安装进 WordPress 的文件；以下为本地开发/构建文件
+/tests/
+/tools/
+/wporg-assets/
+/build-zip.php
+/.distignore
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/INTEGRATION.md
+/docs/*
+!/docs/ARCHITECTURE.md
