@@ -22,10 +22,11 @@ tests/reports/run-*
 tests/.phpunit.cache/
 dist/
 
-# 仓库只跟踪可安装进 WordPress 的文件与文档；以下为本地开发/构建文件
+# 仓库只跟踪可安装进 WordPress 的文件，外加前端契约 INTEGRATION.md；以下为本地开发/构建文件
 /tests/
 /tools/
 /wporg-assets/
+/docs/
 /build-zip.php
 /.distignore
 /composer.json
